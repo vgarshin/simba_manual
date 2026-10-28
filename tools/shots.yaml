@@ -1,0 +1,26 @@
+# Screenshot catalogue for tools/screenshots.py. Output: images/shots/<name>.png
+# kind: public (no login) | hub (saved browser session) | lab (user server via ?token=, started with `profile` slug if not running)
+# mask: CSS selectors painted grey (names, emails). actions: click/wait/sleep steps. Selectors marked DRAFT are unverified: fix on first run.
+shots:
+  - {name: hub_login, kind: public, path: /hub/login, doc: login page (docs/login.md step 1-2)}
+  - name: hub_spawn
+    kind: hub
+    path: /hub/spawn
+    mask: ['.navbar .nav-link.dropdown-toggle']   # DRAFT: user name in navbar
+    doc: profile selection (step 3)
+  - {name: hub_home, kind: hub, path: /hub/home, mask: ['.navbar .nav-link.dropdown-toggle'], doc: home with Start/Stop and disk widget}
+  - {name: hub_token, kind: hub, path: /hub/token, mask: ['.navbar .nav-link.dropdown-toggle'], doc: token page (remote connection notebook)}
+  - {name: hub_help, kind: hub, path: /hub/help, mask: ['.navbar .nav-link.dropdown-toggle'], doc: Help page}
+  - {name: lab_launcher, kind: lab, path: /lab, profile: data-science-environment-llm-ag, sleep: 3, doc: JupyterLab start page (step 4)}
+  - name: lab_folders
+    kind: lab
+    path: /lab
+    profile: data-science-environment-llm-ag
+    actions: [{wait: '.jp-DirListing'}]            # DRAFT
+    doc: file browser with __MANUAL, __SHARED, __DATA
+  - name: lab_hub_menu
+    kind: lab
+    path: /lab
+    profile: data-science-environment-llm-ag
+    actions: [{click: "div.lm-MenuBar-itemLabel:text('File')"}, {sleep: 1}]   # DRAFT
+    doc: File menu with Hub Control Panel
