@@ -85,7 +85,8 @@ def do_login(env):
 
 def shoot(env, names):
     from playwright.sync_api import sync_playwright
-    shots = yaml.safe_load(open(f'{ROOT}/tools/shots.yaml'))['shots']
+    cat = yaml.safe_load(open(f'{ROOT}/tools/shots.yaml'))
+    shots, hide_hub = cat['shots'], cat.get('hide_on_hub_pages', [])
     todo = [s for s in shots if not names or s['name'] in names]
     if names and len(todo) != len(names):
         sys.exit('unknown shot name: ' + ', '.join(set(names) - {s['name'] for s in todo}))
@@ -124,6 +125,9 @@ def shoot(env, names):
                     page.wait_for_timeout(int(a['sleep'] * 1000))
             if s.get('wait'):
                 page.wait_for_selector(s['wait'])
+            hide = (hide_hub if s['kind'] == 'hub' else []) + s.get('hide', [])
+            if hide:  # keeps the layout, removes names and admin-only tabs
+                page.add_style_tag(content=','.join(hide) + '{visibility:hidden !important}')
             masks = [page.locator(m) for m in s.get('mask', [])]
             target = f"{out}/{s['name']}.png"
             page.screenshot(path=target, mask=masks, mask_color='#888888')
