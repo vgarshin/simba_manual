@@ -35,12 +35,12 @@ Student manual and demo notebooks for the **SimBA** JupyterHub of GSOM SPbU / Mi
 
 ## Platform facts the manual depends on (from simba-t1; re-verify when they change)
 
-- Profiles (spawn page): Data Science environment (+ "with AI agent", the default), Minimal Python, Spark (S3), Databases #1 (PostgreSQL, SQLite), Databases #2 (MongoDB, ClickHouse), Airflow, Hadoop (YARN) and Spark, R, C++, plus GPU/"advanced" variants for chosen users.
+- Profiles (spawn page, re-verified 2026-12-01): **Data Science environment with AI agent** (the default, image `simbadsaillmag`; the plain `simbadsai` profile was merged into it), Minimal Python, **Spark environment with AI agent** (`simbapysparks3`), Databases #1 (PostgreSQL, SQLite), Databases #2 (MongoDB, ClickHouse), Airflow, Hadoop (YARN) and Spark, R, C++. Group-restricted dynamic profiles exist (advanced DS/Spark, GPU, DeepSeek Harness, Hermes Agent) — the manual mentions them only as a note in `docs/profiles.md`.
 - Home folder dirs: `__MANUAL` (overwritten), `__SHARED` (public RW), `__DATA` (RO), project folders `__<NAME>` for members (`DATA_PROJECTS_USERS` in `users.json`).
-- Disk quota 20 GB standard / 40 GB large (`DISK_QUOTA_*` in `users.json`); spawn is blocked when used ≥ limit.
+- Disk quota 20 GB standard / 40 GB large (`DISK_QUOTA_*` in `users.json`); spawn is blocked when used ≥ limit. Usage on the Home page is sampled every 30 min.
 - Demo PostgreSQL: service `miba-postgres-demo:5432`, creds in env `POSTGRESQL_USER` / `POSTGRESQL_PASSWORD`. Singleuser env also has `JUPYTERHUB_HOST_NAME`.
-- AI agent: OpenCode + Jupyter AI in the DS+AI and Spark images; per-user LiteLLM key, weekly budget (`budgets.json`: 500 RUB standard), `python3 ~/.config/opencode/budget`, default model DeepSeek V4 Pro. Keep `docs/ai-agent.md` and the 50-ai notebook consistent with `budgets.json` and `opencode.json`.
-- Login page offers "Sign in with GSOM account" (Azure AD), "Keycloak SPBU" and "Yandex.Passport" (seen in the live screenshot `images/shots/hub_login.png`; re-check `simba-t1/CLAUDE.md`, which says Keycloak is hidden). The login page also has a "the manual" link: it must be repointed to this manual together with the Help page.
+- AI agent: OpenCode + Jupyter AI in the DS+AI and Spark+AI images (both open to every user); per-user LiteLLM key, weekly budget (`budgets.json`: 500 RUB standard, `7d`). Model menu (2026-11-25): DeepSeek V4.1 Flash (Cloud.ru) (default), GLM-5.3-Flash, Qwen3.6 35B, Alice AI LLM Flash (small model), plus free `opencode/glm-5.3-flash-free` outside the budget. `python3 ~/.config/opencode/budget` (or `/budget` in OpenCode) shows the exact per-key renewal time — do not promise a fixed Monday reset. Keep `docs/ai-agent.md` and the 50-ai notebook consistent with `budgets.json` and `opencode.json`.
+- Login page (since 2026-11-06): "Sign in with Keycloak SPBU" (primary) and "Sign in with Yandex.Passport" (linked accounts); the Azure AD "Sign in with GSOM account" button was removed. Support contact in the manual and Help FAQ: support@gsom.spbu.ru (decision 2026-12-01; the login page temporarily shows otrs@spbu.ru queue 27). The login page "the manual" link and the `git clone` URL in `simbaconfig.yaml` still point to the old repo — repointing is a pending platform task (needs `deploy`).
 
 ## JupyterHub Help page — REQUIRED link (implemented in simba-t1 working tree 2026-10-29, not committed/deployed)
 
@@ -54,15 +54,17 @@ The hub already has a **Help page** (`/hub/help`: FAQ accordion + news from `sta
 
 ## Screenshots (automated)
 
-`tools/screenshots.py` + catalogue `tools/shots.yaml` (Playwright with system Chrome, venv `~/.venvs/simba-shots`) write `images/shots/<name>.png`: `login` (one-time manual sign-in, session saved), `list`, `shoot [names]`. Kinds: `public` (login page), `hub` (saved session), `lab` (the test user's server is started via hub API with the profile slug, then `/user/<u>/lab?token=`). Selectors marked DRAFT in `shots.yaml` are unverified.
+`tools/screenshots.py` + catalogue `tools/shots.yaml` (Playwright with system Chrome, venv `~/.venvs/simba-shots`) write `images/shots/<name>.png`: `login` (one-time manual sign-in, session saved), `list`, `shoot [names]`. Kinds: `public` (login page), `hub` (saved browser session; the hub HTML pages do NOT accept the API token), `lab` (the test user's server is started via hub API with the profile slug, then `/user/<u>/lab` with the `Authorization: token` header — `?token=` is rejected by this stack with a 302 to OAuth). Lab shots use a fresh named workspace (`/lab/workspaces/manual`) for a clean launcher, hide the user avatar (`.jp-MenuBar-anonymousIcon`) and collapse all home rows except `__DATA`/`__MANUAL`/`__SHARED` (`hide_display`).
 - **Secrets are never in the repo or chat**: `~/.config/simba-manual/screenshots.env` (SIMBA_USER, SIMBA_TOKEN, mode 600) and `state.json` there; dedicated test account; short-lived token. Never print or ask the user to paste them. Details in `CONTRIBUTING.md`.
-- The old `images/manual_*`, `remote_*` are stale (old login, spawn page, URL). After the new shots exist, repoint `docs/login.md` and notebooks to `images/shots/*` and delete the old ones. Re-run after UI changes in `simba-t1/ui/vtbdesign`.
+- State 2026-12-01: `hub_login` and the three `lab_*` shots are current; `hub_spawn`/`hub_home`/`hub_token`/`hub_help` still show the pre-2026-11-02 UI and must be retaken after a fresh `login` (the saved session expired). The `jupyterlab_*` images in `00-start` are from the old platform but show the same JupyterLab 4 UI — retake optional. Re-run after UI changes in `simba-t1/ui/vtbdesign`.
 
 ## Known open items
 
-- Screenshots stale until the first full run of `tools/screenshots.py` with the test account (only the public `hub_login` shot is testable without credentials). `snippets/s3_credentials.json` refers to `access_bucket.json` users no longer get; Spark notebook has no S3 example. `start-mlflow.sh` pins `mlflow==2.19.0`; check Dask/Streamlit/Dash versions.
+- Hub shots `hub_spawn`/`hub_home`/`hub_token`/`hub_help` are stale (pre-2026-11-02 spawn page): retake after `python3 tools/screenshots.py login` with the test account (the saved session expired).
+- The mlflow pin (`mlflow==2.19.0` in `start-mlflow.sh`) and the `dash<3.0.0` pin in the dash notebook are unverified on the current images; the dask notebook now installs `dask[dataframe,distributed]` unpinned.
 - Nothing has been executed in live profiles yet (use a test server or `tools/run_notebooks.sh`).
-- Repo not yet committed/pushed; hub still clones the old repo.
+- Repo not yet committed/pushed; hub still clones the old repo (the `login.html` "the manual" link and the `git clone` in `simbaconfig.yaml` point to `gsom_jhub_manual`).
+- Verify the VS Code remote-connection flow on the current platform: `?token=` is rejected for browser/API access (302/403); the notebook assumes VS Code sends the token as an Authorization header.
 
 ## Working style
 

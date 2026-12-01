@@ -13,7 +13,7 @@ On the platform this repository is downloaded into your home folder as `__MANUAL
 4. Something went wrong: [docs/troubleshooting.md](docs/troubleshooting.md).
 
 ## Profiles / Профили
-See [docs/profiles.md](docs/profiles.md). Not sure? Take **Data Science environment with AI agent**.
+See [docs/profiles.md](docs/profiles.md). Not sure? Keep the default **Data Science environment with AI agent**: it fits most tasks and already includes the AI agent.
 
 ## Contents / Содержание
 | Folder | What |

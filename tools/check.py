@@ -39,7 +39,10 @@ for path in sorted(glob.glob('notebooks/*/*.ipynb')):
             target = os.path.normpath(os.path.join(os.path.dirname(path), ref))
             if not os.path.exists(target):
                 errors.append(f'{path} cell {i}: missing {ref}')
-        for bad in ('jhas01', '10.129.', 'PostgreSQL environment', 'MongoDB environment', 'ClickHouse environment'):
+        for bad in ('jhas01', '10.129.', 'PostgreSQL environment', 'MongoDB environment', 'ClickHouse environment',
+                    '**Data Science environment**', '**Spark environment**', 'DeepSeek V4 Pro', 'Kimi K2.6',
+                    'GigaChat', 'GPT-OSS', 'Monday 00:00 UTC', 'Sign in with GSOM account', 'access_bucket',
+                    'yandexcloud'):
             if bad in s:
                 errors.append(f'{path} cell {i}: stale text "{bad}"')
 
@@ -49,7 +52,8 @@ for path in glob.glob('README.md') + glob.glob('docs/*.md'):
         target = os.path.normpath(os.path.join(os.path.dirname(path), ref.split('#')[0]))
         if not os.path.exists(target):
             errors.append(f'{path}: broken link {ref}')
-    if 'jhas01' in s or '12 GB' in s or '12 ГБ' in s:
+    if 'jhas01' in s or '12 GB' in s or '12 ГБ' in s or 'DeepSeek V4 Pro' in s or 'Monday 00:00 UTC' in s \
+            or 'Sign in with GSOM account' in s or 'yandexcloud' in s:
         errors.append(f'{path}: stale text')
 
 print('\n'.join(errors) if errors else 'all checks passed')

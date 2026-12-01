@@ -11,7 +11,7 @@
 
 ## Disk quota
 - Standard users: **20 GB**; users with extended resources: **40 GB**.
-- The quota is checked at server start: if you are at or above the limit, the server **will not start** until you free space. The hub home page shows your current usage.
+- The quota is checked at server start: if you are at or above the limit, the server **will not start** until you free space. The hub home page shows your current usage; it is sampled every 30 minutes, so it can lag behind what you just deleted or wrote.
 - Typical space eaters: datasets, model caches (`~/.cache/huggingface`, `~/.cache/torch`), `~/.local`, checkpoints, `mlflow` runs, unneeded virtual environments.
 
 Find large things / найти, что занимает место (in a terminal):

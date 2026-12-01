@@ -14,8 +14,8 @@ import shutil
 import socket
 
 PROFILES = {
-    'ds': 'Data Science environment',
-    'spark': 'Spark environment',
+    'ds': 'Data Science environment with AI agent',
+    'spark': 'Spark environment with AI agent',
     'db1': 'Databases environment #1: PostgreSQL, SQLite',
     'db2': 'Databases environment #2: MongoDB, ClickHouse',
     'airflow': 'Airflow environment',

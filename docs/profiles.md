@@ -4,12 +4,15 @@
 
 | Profile on the spawn page | For |
 |:---|:---|
-| `Data Science environment` / `Data Science environment with AI agent` | Data analysis, ML, dashboards, general coursework |
-| `Spark environment` | PySpark, reading data from S3 |
+| `Data Science environment with AI agent` | Data analysis, ML, dashboards, general coursework; includes the AI agent (default profile) |
+| `Minimal Python environment` | Pure Python, small footprint |
+| `Spark environment with AI agent` | PySpark and big data processing; includes the AI agent |
 | `Databases environment #1: PostgreSQL, SQLite` | SQL, demo PostgreSQL (host miba-postgres-demo) |
 | `Databases environment #2: MongoDB, ClickHouse` | NoSQL and column store, local MongoDB and clickhouse-local |
 | `Airflow environment` | Local Airflow experiments |
 | `Hadoop (with YARN) and Spark environment` | HDFS, Map-Reduce, Hive, HBase, Spark on YARN |
 | `R environment` | R language projects |
 | `C++ environment` | C++ kernel (xeus-cling) |
-| `Minimal Python environment` | Pure Python, small footprint |
+
+Some accounts show additional profiles (advanced CPU/RAM, GPU, experimental AI agents): they are enabled per user by administrators. Write to support@gsom.spbu.ru if your course needs one.
+Некоторым пользователям видны дополнительные профили (больше CPU/RAM, GPU, экспериментальные ИИ-агенты) — их включает администратор; напишите на support@gsom.spbu.ru, если они нужны для курса.

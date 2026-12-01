@@ -106,8 +106,8 @@ def shoot(env, names):
             if s['kind'] == 'lab':
                 ensure_server(env, s.get('profile'))
                 url = f"{base}/user/{env['SIMBA_USER']}/{s['path'].lstrip('/')}"
-                url += ('&' if '?' in url else '?') + 'token=' + env['SIMBA_TOKEN']
-                ctx = b.new_context(viewport=vp)
+                # ?token= is rejected by this stack (302 to OAuth); the single-user server accepts the header
+                ctx = b.new_context(viewport=vp, extra_http_headers={'Authorization': 'token ' + env['SIMBA_TOKEN']})
             elif s['kind'] == 'hub':
                 url = base + s['path']
                 ctx = b.new_context(viewport=vp, storage_state=STATE_FILE)
@@ -128,6 +128,8 @@ def shoot(env, names):
             hide = (hide_hub if s['kind'] == 'hub' else []) + s.get('hide', [])
             if hide:  # keeps the layout, removes names and admin-only tabs
                 page.add_style_tag(content=','.join(hide) + '{visibility:hidden !important}')
+            if s.get('hide_display'):  # collapses the elements (e.g. file rows not meant for the manual)
+                page.add_style_tag(content=','.join(s['hide_display']) + '{display:none !important}')
             masks = [page.locator(m) for m in s.get('mask', [])]
             target = f"{out}/{s['name']}.png"
             page.screenshot(path=target, mask=masks, mask_color='#888888')

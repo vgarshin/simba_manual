@@ -8,3 +8,11 @@
 - Fixed: profile names (Databases #1/#2), stale PostgreSQL IP in the IPython SQL notebook, disk quota (20/40 GB, was 12 GB), `__MANUAL`/`__SHARED`/`__DATA` folder names, paths to data and helper scripts after regrouping.
 - Retired: gpt4all chat-bot notebook (moved to `archive/`).
 - Added checks (`tools/check.py`) and CI.
+- Synced with the T1 platform state of 2026-12-01:
+  - Profiles: the default is now **Data Science environment with AI agent** (the plain Data Science profile was merged into it) and **Spark environment with AI agent**; `profiles.yaml`, `manutils/envcheck.py`, notebook headers and the generated docs updated; short note about group-restricted profiles (advanced/GPU/experimental agents).
+  - `docs/login.md` rewritten for Keycloak SPBU + Yandex.Passport (the Azure AD button was removed from the platform on 2026-11-06).
+  - AI agent doc and 50-ai notebook: current model menu (DeepSeek V4.1 Flash (Cloud.ru) default, GLM-5.3-Flash, Qwen3.6 35B, Alice AI LLM Flash, plus free GLM-5.3-Flash Free); budget renewal wording without the fixed-Monday promise (the budget command shows the exact time).
+  - Troubleshooting: 600 s spawn-timeout retry guidance, 60 s http-timeout row, AI-outage fallback to the free model.
+  - Dask notebook installs dask (not preinstalled in the image); snippets: removed `s3_credentials.json` and `pyspark_with_s3.json` (students have no S3 credentials on T1), added `pyspark_session.json`.
+  - Screenshots: new pipeline run (`hub_login`, `lab_launcher`, `lab_folders`, `lab_hub_menu`); stale `manual_*`, `remote_0-3` and old spawn-page env images removed; the remote notebook repointed to current shots, URL typo fixed (`?token=`).
+  - `tools/check.py`: new stale-text guards (old profile names, old models, old login).

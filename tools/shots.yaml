@@ -17,16 +17,32 @@ shots:
   - {name: hub_home, kind: hub, path: /hub/home, doc: home with Start/Stop and disk widget}
   - {name: hub_token, kind: hub, path: /hub/token, doc: token page (remote connection notebook)}
   - {name: hub_help, kind: hub, path: /hub/help, doc: Help page}
-  - {name: lab_launcher, kind: lab, path: /lab, profile: data-science-environment-llm-ag, sleep: 3, doc: JupyterLab start page (step 4)}
+  # Lab shots: a fresh named workspace gives a clean launcher without restored tabs.
+  # hide_display keeps only the three folders every student has (the test account home has course clutter).
+  - name: lab_launcher
+    kind: lab
+    path: /lab/workspaces/manual
+    profile: data-science-environment
+    wait: '.jp-DirListing'
+    sleep: 3
+    hide: ['.lm-MenuBar-item:has(.jp-MenuBar-anonymousIcon)']
+    hide_display: ['.jp-DirListing-item:not([title^="Name: __DATA"]):not([title^="Name: __MANUAL"]):not([title^="Name: __SHARED"])']
+    doc: JupyterLab start page (step 4)
   - name: lab_folders
     kind: lab
-    path: /lab
-    profile: data-science-environment-llm-ag
-    actions: [{wait: '.jp-DirListing'}]            # DRAFT
+    path: /lab/workspaces/manual
+    profile: data-science-environment
+    wait: '.jp-DirListing'
+    sleep: 2
+    hide: ['.lm-MenuBar-item:has(.jp-MenuBar-anonymousIcon)']
+    hide_display: ['.jp-DirListing-item:not([title^="Name: __DATA"]):not([title^="Name: __MANUAL"]):not([title^="Name: __SHARED"])']
     doc: file browser with __MANUAL, __SHARED, __DATA
   - name: lab_hub_menu
     kind: lab
-    path: /lab
-    profile: data-science-environment-llm-ag
-    actions: [{click: "div.lm-MenuBar-itemLabel:text('File')"}, {sleep: 1}]   # DRAFT
+    path: /lab/workspaces/manual
+    profile: data-science-environment
+    wait: '.jp-DirListing'
+    hide: ['.lm-MenuBar-item:has(.jp-MenuBar-anonymousIcon)']
+    hide_display: ['.jp-DirListing-item:not([title^="Name: __DATA"]):not([title^="Name: __MANUAL"]):not([title^="Name: __SHARED"])']
+    actions: [{click: "div.lm-MenuBar-itemLabel:text('File')"}, {sleep: 1}]
     doc: File menu with Hub Control Panel
