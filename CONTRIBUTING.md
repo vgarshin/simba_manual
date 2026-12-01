@@ -4,7 +4,7 @@
 - Put a notebook in the folder that matches its topic; file names are `NN_snake_case.ipynb` (ASCII, no spaces).
 - Start with the standard header: a `manual-header` markdown cell (profile, prerequisites) and a `manual-envcheck` code cell calling `envcheck.check('<key>')`. Keys are listed in `manutils/envcheck.py`.
 - Profile names must match `profiles.yaml`, which must match `display_name` in `simba-t1/helm/jupyterhub/simbaconfig.yaml`. If a profile is renamed on the platform, change `profiles.yaml`, `manutils/envcheck.py`, then search the notebooks for the old name.
-- Refer to shipped files by absolute path `/home/jovyan/__MANUAL/data/...`, not `./data/...` (notebooks live in subfolders). Images in markdown use relative `../../images/...`.
+- Refer to shipped files by absolute path `/home/jovyan/__MANUAL/data/...`, not `./data/...` (notebooks live in subfolders). Images in markdown use relative `../../images/<topic>/...`, where `<topic>` mirrors the notebook's topic folder (`images/shots/` for the automated screenshots).
 - Never hardcode hosts or IPs: use service names or env variables (`POSTGRESQL_HOST`-style). Never commit credentials, outputs with tokens or personal data.
 - Clear outputs of cells that contain tokens or paths of real users before committing.
 

@@ -27,8 +27,7 @@ See [docs/profiles.md](docs/profiles.md). Not sure? Keep the default **Data Scie
 | `notebooks/60-languages` | R, C++ |
 | `notebooks/90-remote` | Work from VS Code |
 | `docs/` | Login, profiles, storage and quotas, AI agent, troubleshooting |
-| `data/`, `images/`, `manutils/`, `snippets/` | Sample data, screenshots, helper scripts, JupyterLab code snippets |
-| `archive/` | Retired notebooks (not maintained) |
+| `data/`, `images/`, `manutils/` | Sample data, screenshots (`images/<topic>/` mirrors the notebook topics, `images/shots/` is the automated pipeline output), helper scripts |
 | `profiles.yaml`, `tools/`, `.github/` | Maintainers: profile registry, doc generator and checks, CI. See [CONTRIBUTING.md](CONTRIBUTING.md) |
 
 Jupyter documentation: https://jupyterlab.readthedocs.io/

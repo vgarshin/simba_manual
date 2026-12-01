@@ -18,9 +18,7 @@ Student manual and demo notebooks for the **SimBA** JupyterHub of GSOM SPbU / Mi
 | `notebooks/00_START_HERE.ipynb` | Index table notebook → required profile (**generated** by `tools/build_docs.py`) |
 | `profiles.yaml` | Registry of profile names shown on the spawn page; keys used by `envcheck` |
 | `manutils/` | `envcheck.py` (profile check used in every notebook), `stapp.py`, `start-mlflow.sh`, `mapreduce/` (notebook helpers) |
-| `data/`, `images/` | Sample datasets, screenshots (many are stale, see below) |
-| `snippets/` | JupyterLab code-snippet JSON files |
-| `archive/` | Retired notebooks (gpt4all chat-bot), not maintained |
+| `data/`, `images/` | Sample datasets, screenshots: `images/<topic>/` mirrors `notebooks/<topic>/`; `images/shots/` is the automated pipeline output (see below) |
 | `tools/` | `check.py` (static checks, runs in CI), `build_docs.py` (generators), `run_notebooks.sh` (papermill in a profile image) |
 | `.github/workflows/check.yml` | CI: regenerate docs, fail on diff, run `check.py` |
 | `CONTRIBUTING.md`, `RELEASING.md`, `CHANGELOG.md` | Rules, release/tag procedure, history |
@@ -29,7 +27,7 @@ Student manual and demo notebooks for the **SimBA** JupyterHub of GSOM SPbU / Mi
 
 - File name `NN_snake_case.ipynb`, ASCII.
 - Cell 0: markdown with tag `manual-header` (profile, prerequisites). Cell 1: code with tag `manual-envcheck` calling `envcheck.check('<key>')`. Keys: `any ds spark db1 db2 airflow hadoop r cpp ai`, add `+proxy` for apps served through jupyter-server-proxy. `check` only prints a verdict, never raises.
-- Absolute `/home/jovyan/__MANUAL/data|manutils/...` for files; markdown images relative `../../images/...`.
+- Absolute `/home/jovyan/__MANUAL/data|manutils/...` for files; markdown images relative `../../images/<topic>/...` (the `images/` subfolder mirrors the notebook topic; automated shots live in `images/shots/`).
 - No hardcoded hosts/IPs (stale ones are flagged), no saved error outputs, no secrets.
 - Profile names must equal `display_name` in `simba-t1/.../simbaconfig.yaml`. If the platform renames a profile: update `profiles.yaml`, `manutils/envcheck.py`, grep notebooks, rebuild docs.
 
@@ -49,7 +47,7 @@ The hub already has a **Help page** (`/hub/help`: FAQ accordion + news from `sta
 - Done: `help.html` has a first FAQ item "Where do I start? The manual and demo notebooks" (structure, tips, links to `docs/*.md`) and `news.json` has a "New manual" entry. The repo URL is the single Jinja variable `manual_url` at the top of `help.html` (currently the assumed `https://github.com/vgarshin/simba_manual`, branch `master`: fix if the real repo differs; pin to a tag later). Also repoint the "the manual" link in `login.html` (line ~157) and the `git clone` lines in `simbaconfig.yaml`. Needs GitLab `restart-hub` (templates) and, for the clone URL, `deploy`.
 - Hub-side content is NOT automatically derived from this repo. Whenever the manual changes in a way users see (profiles, quotas, folders, AI budget/models, login steps, troubleshooting, new/removed notebooks), **update the Help page too** (`help.html` FAQ and/or `news.json`) in `simba-t1`, in the same working session or note it explicitly as a follow-up. Overlap to keep consistent: hardware/profiles FAQ, disk quota FAQ, AI budget FAQ.
 - Preferred approach to avoid drift: Help links to the rendered manual docs (GitHub pages/blob URLs of `docs/*.md` at the released tag) instead of duplicating text; keep only short FAQ answers on the Help page.
-- Publishing UI changes: templates/static need the GitLab `restart-hub` job; config changes need `deploy` first (see `simba-t1/CLAUDE.md`). Tell the user which jobs to play. Update `simba-t1` README/TODO when behaviour changes.
+- Publishing UI changes: templates/static need the GitLab `restart-hub` job; config changes need `deploy` first (see `simba-t1/AGENTS.md`). Tell the user which jobs to play. Update `simba-t1` README/TODO when behaviour changes.
 - Checklist to run after any manual change: (1) `python3 tools/build_docs.py && python3 tools/check.py`, (2) CHANGELOG entry, (3) Help page/`news.json` updated or follow-up noted, (4) tag a release, (5) platform clone tag bumped if the manual is pinned.
 
 ## Screenshots (automated)

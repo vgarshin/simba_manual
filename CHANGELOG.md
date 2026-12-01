@@ -16,3 +16,4 @@
   - Dask notebook installs dask (not preinstalled in the image); snippets: removed `s3_credentials.json` and `pyspark_with_s3.json` (students have no S3 credentials on T1), added `pyspark_session.json`.
   - Screenshots: new pipeline run (`hub_login`, `lab_launcher`, `lab_folders`, `lab_hub_menu`); stale `manual_*`, `remote_0-3` and old spawn-page env images removed; the remote notebook repointed to current shots, URL typo fixed (`?token=`).
   - `tools/check.py`: new stale-text guards (old profile names, old models, old login).
+- Repo reorganised: `CLAUDE.md` renamed to `AGENTS.md`; `images/` grouped by notebook topic (`images/<topic>/`, automated shots stay in `images/shots/`); unreferenced legacy images, `archive/` and `snippets/` removed.
