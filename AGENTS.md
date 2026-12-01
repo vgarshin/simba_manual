@@ -61,7 +61,7 @@ The hub already has a **Help page** (`/hub/help`: FAQ accordion + news from `sta
 - Hub shots accepted as-is (user decision 2026-12-01): `hub_spawn` still shows the pre-2026-11-02 profile names ("Data Science environment", "Spark environment") — retake when convenient (`tools/screenshots.py login`, then `shoot hub_spawn`); `hub_home` shows the 40 GB (LARGE) quota tier; `hub_token` was cropped to the create card (the full page listed the admin login in existing tokens); `hub_help` (currently unreferenced) shows the 2026-10-29 FAQ/news.
 - The mlflow pin (`mlflow==2.19.0` in `start-mlflow.sh`) and the `dash<3.0.0` pin in the dash notebook are unverified on the current images; the dask notebook now installs `dask[dataframe,distributed]` unpinned.
 - Nothing has been executed in live profiles yet (use a test server or `tools/run_notebooks.sh`).
-- Repo not yet committed/pushed; hub still clones the old repo (the `login.html` "the manual" link and the `git clone` in `simbaconfig.yaml` point to `gsom_jhub_manual`).
+- Repo is pushed to GitHub (`vgarshin/simba_manual`, master); the hub still clones the old repo (the `login.html` "the manual" link and the `git clone` in `simbaconfig.yaml` point to `gsom_jhub_manual`) — switching is a platform task (needs `deploy`, pin a release tag per RELEASING.md).
 - Verify the VS Code remote-connection flow on the current platform: `?token=` is rejected for browser/API access (302/403); the notebook assumes VS Code sends the token as an Authorization header.
 
 ## Working style
