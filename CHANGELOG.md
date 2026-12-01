@@ -17,3 +17,4 @@
   - Screenshots: new pipeline run (`hub_login`, `lab_launcher`, `lab_folders`, `lab_hub_menu`); stale `manual_*`, `remote_0-3` and old spawn-page env images removed; the remote notebook repointed to current shots, URL typo fixed (`?token=`).
   - `tools/check.py`: new stale-text guards (old profile names, old models, old login).
 - Repo reorganised: `CLAUDE.md` renamed to `AGENTS.md`; `images/` grouped by notebook topic (`images/<topic>/`, automated shots stay in `images/shots/`); unreferenced legacy images, `archive/` and `snippets/` removed.
+- Platform delivery switched (2026-12-01): the hub no longer clones the manual at every server start — it mounts a dedicated bucket read-only as `__MANUAL`, refreshed daily by the `manual-sync` CronJob from this repo (default branch until the first release tag); README/RELEASING updated.

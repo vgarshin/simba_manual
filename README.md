@@ -3,8 +3,8 @@
 Manual and demo notebooks for students of GSOM SPbU on the **SimBA** platform: https://simba-gsom.pu.ru
 Мануал и демо-ноутбуки для студентов ВШМ СПбГУ на платформе **SimBA**.
 
-On the platform this repository is downloaded into your home folder as `__MANUAL` at every server start (changes there are lost, copy notebooks before editing).
-На платформе репозиторий загружается в папку `__MANUAL` при каждом запуске сервера (изменения не сохраняются).
+On the platform this repository is mounted read-only as `__MANUAL` in your home folder (refreshed from this repo once a day; editing there is impossible — copy notebooks to your home folder first).
+На платформе репозиторий смонтирован в папку `__MANUAL` в режиме «только чтение» (обновляется из этого репозитория раз в день; редактирование невозможно — сначала скопируйте ноутбук в свою папку).
 
 ## Quick start / Быстрый старт
 1. Log in and start a server: [docs/login.md](docs/login.md).
