@@ -39,7 +39,7 @@ open('docs/profiles.md', 'w').write(
     '| Profile on the spawn page | For |\n|:---|:---|\n' + '\n'.join(rows) + '\n' + note)
 
 md = ['# Start here / Начните здесь\n', 'Pick a notebook; the **profile** column is what you must choose on the spawn page. '
-      'Open notebooks from this folder, but **copy them to your home folder before editing** (`__MANUAL` is overwritten at each start).\n\n',
+      'Open notebooks from this folder, but **copy them to your home folder before editing** (`__MANUAL` is read-only, refreshed daily).\n\n',
       '| Notebook | Topic | Profile |\n|:---|:---|:---|\n']
 for p in nbs:
     rel = os.path.relpath(p, 'notebooks')

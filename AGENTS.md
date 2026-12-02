@@ -4,8 +4,8 @@ Student manual and demo notebooks for the **SimBA** JupyterHub of GSOM SPbU / Mi
 
 ## How the manual reaches users
 
-- Each user-profile init container in `../simba-t1/helm/jupyterhub/simbaconfig.yaml` runs `git clone <repo> /tmp/manual`, then `rm -r /home/jovyan/__MANUAL/*; mv /tmp/manual/* /home/jovyan/__MANUAL`. So the whole repo (not dotfiles) lands in `~/__MANUAL` at **every server start**, and user edits there are lost.
-- **Still points at the OLD repo.** Switching the clone URL to this repo is a pending task (user will do it later; draft the change on request). Plan: clone a release **tag** (`--depth 1 --branch vYYYY.N`), see `RELEASING.md`. A config change needs the GitLab `deploy` job.
+- Since 2026-12-01 `__MANUAL` is a **read-only mount** of the dedicated bucket `simba-t1-manual-az1` in every user pod; the only writer is the `manual-sync` CronJob (`../simba-t1/manualsync/manual-sync.yaml`, daily, sha-gated) cloning this repo (dotfiles excluded). It replaced the per-boot postStart git clone that raced the singleuser startup and killed spawns on 2026-12-01.
+- Releases are tags (`vYYYY.N`, see `RELEASING.md`); the CronJob tracks the default branch while `MANUAL_REF` is empty. To ship a release: set `MANUAL_REF` to the tag in `manualsync/manual-sync.yaml`, then run the GitLab `deploy` job.
 - Notebooks may therefore refer to shipped files only by absolute path `/home/jovyan/__MANUAL/...`.
 
 ## Layout
@@ -34,21 +34,21 @@ Student manual and demo notebooks for the **SimBA** JupyterHub of GSOM SPbU / Mi
 ## Platform facts the manual depends on (from simba-t1; re-verify when they change)
 
 - Profiles (spawn page, re-verified 2026-12-01): **Data Science environment with AI agent** (the default, image `simbadsaillmag`; the plain `simbadsai` profile was merged into it), Minimal Python, **Spark environment with AI agent** (`simbapysparks3`), Databases #1 (PostgreSQL, SQLite), Databases #2 (MongoDB, ClickHouse), Airflow, Hadoop (YARN) and Spark, R, C++. Group-restricted dynamic profiles exist (advanced DS/Spark, GPU, DeepSeek Harness, Hermes Agent) — the manual mentions them only as a note in `docs/profiles.md`.
-- Home folder dirs: `__MANUAL` (overwritten), `__SHARED` (public RW), `__DATA` (RO), project folders `__<NAME>` for members (`DATA_PROJECTS_USERS` in `users.json`).
+- Home folder dirs: `__MANUAL` (read-only mount, refreshed daily), `__SHARED` (public RW), `__DATA` (RO), project folders `__<NAME>` for members (`DATA_PROJECTS_USERS` in `users.json`).
 - Disk quota 20 GB standard / 40 GB large (`DISK_QUOTA_*` in `users.json`); spawn is blocked when used ≥ limit. Usage on the Home page is sampled every 30 min.
 - Demo PostgreSQL: service `miba-postgres-demo:5432`, creds in env `POSTGRESQL_USER` / `POSTGRESQL_PASSWORD`. Singleuser env also has `JUPYTERHUB_HOST_NAME`.
 - AI agent: OpenCode + Jupyter AI in the DS+AI and Spark+AI images (both open to every user); per-user LiteLLM key, weekly budget (`budgets.json`: 500 RUB standard, `7d`). Model menu (2026-11-25): DeepSeek V4.1 Flash (Cloud.ru) (default), GLM-5.3-Flash, Qwen3.6 35B, Alice AI LLM Flash (small model), plus free `opencode/glm-5.3-flash-free` outside the budget. `python3 ~/.config/opencode/budget` (or `/budget` in OpenCode) shows the exact per-key renewal time — do not promise a fixed Monday reset. Keep `docs/ai-agent.md` and the 50-ai notebook consistent with `budgets.json` and `opencode.json`.
-- Login page (since 2026-11-06): "Sign in with Keycloak SPBU" (primary) and "Sign in with Yandex.Passport" (linked accounts); the Azure AD "Sign in with GSOM account" button was removed. Support contact in the manual and Help FAQ: support@gsom.spbu.ru (decision 2026-12-01; the login page temporarily shows otrs@spbu.ru queue 27). The login page "the manual" link and the `git clone` URL in `simbaconfig.yaml` still point to the old repo — repointing is a pending platform task (needs `deploy`).
+- Login page (since 2026-11-06): "Sign in with Keycloak SPBU" (primary) and "Sign in with Yandex.Passport" (linked accounts); the Azure AD "Sign in with GSOM account" button was removed. Support contact in the manual and Help FAQ: support@gsom.spbu.ru (decision 2026-12-01; the login page temporarily shows otrs@spbu.ru queue 27). The login page "the manual" link points to this repo (fixed 2026-12-01).
 
-## JupyterHub Help page — REQUIRED link (implemented in simba-t1 working tree 2026-10-29, not committed/deployed)
+## JupyterHub Help page — REQUIRED link (live since 2026-10-29)
 
-The hub already has a **Help page** (`/hub/help`: FAQ accordion + news from `static/news.json`; template `simba-t1/ui/vtbdesign/templates/help.html`, handler `HelpPageHandler` in `simbaconfig.yaml`, linked as "Help" in the nav bar of `page.html`). The manual **must be connected to that page** (a "Manual" section/link there, and the entry in the user-facing menu), and then **kept in sync**:
+The hub has a **Help page** (`/hub/help`: FAQ accordion + news from `static/news.json`; template `simba-t1/ui/vtbdesign/templates/help.html`, handler `HelpPageHandler` in `simbaconfig.yaml`, linked as "Help" in the nav bar of `page.html`). The manual is connected to that page and must be **kept in sync**:
 
-- Done: `help.html` has a first FAQ item "Where do I start? The manual and demo notebooks" (structure, tips, links to `docs/*.md`) and `news.json` has a "New manual" entry. The repo URL is the single Jinja variable `manual_url` at the top of `help.html` (currently the assumed `https://github.com/vgarshin/simba_manual`, branch `master`: fix if the real repo differs; pin to a tag later). Also repoint the "the manual" link in `login.html` (line ~157) and the `git clone` lines in `simbaconfig.yaml`. Needs GitLab `restart-hub` (templates) and, for the clone URL, `deploy`.
+- Done: `help.html` has a first FAQ item "Where do I start? The manual and demo notebooks" (structure, tips, links to `docs/*.md` at the released tag via the `manual_url`/`manual_ref` Jinja variables at the top of `help.html`) and `news.json` has manual entries. The `login.html` "the manual" link points to this repo. Template/static changes need the GitLab `restart-hub` job.
 - Hub-side content is NOT automatically derived from this repo. Whenever the manual changes in a way users see (profiles, quotas, folders, AI budget/models, login steps, troubleshooting, new/removed notebooks), **update the Help page too** (`help.html` FAQ and/or `news.json`) in `simba-t1`, in the same working session or note it explicitly as a follow-up. Overlap to keep consistent: hardware/profiles FAQ, disk quota FAQ, AI budget FAQ.
 - Preferred approach to avoid drift: Help links to the rendered manual docs (GitHub pages/blob URLs of `docs/*.md` at the released tag) instead of duplicating text; keep only short FAQ answers on the Help page.
 - Publishing UI changes: templates/static need the GitLab `restart-hub` job; config changes need `deploy` first (see `simba-t1/AGENTS.md`). Tell the user which jobs to play. Update `simba-t1` README/TODO when behaviour changes.
-- Checklist to run after any manual change: (1) `python3 tools/build_docs.py && python3 tools/check.py`, (2) CHANGELOG entry, (3) Help page/`news.json` updated or follow-up noted, (4) tag a release, (5) platform clone tag bumped if the manual is pinned.
+- Checklist to run after any manual change: (1) `python3 tools/build_docs.py && python3 tools/check.py`, (2) CHANGELOG entry, (3) Help page/`news.json` updated or follow-up noted, (4) tag a release, (5) platform `MANUAL_REF` bumped to the new tag (`manualsync/manual-sync.yaml` + `deploy`).
 
 ## Screenshots (automated)
 

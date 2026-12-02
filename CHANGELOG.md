@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased (restart of the manual for T1 platform)
+## v2026.1 (2026-12-02): restart of the manual for the T1 platform
 - Moved to `simba_manual`; platform URL is now https://simba-gsom.pu.ru.
 - Notebooks regrouped by topic into `notebooks/NN-topic/`, ASCII file names, standard header with profile and an environment check (`manutils/envcheck.py`).
 - Added `notebooks/00_START_HERE.ipynb` (generated), `profiles.yaml`, docs: login, profiles, storage and quotas, AI agent, troubleshooting.
@@ -18,3 +18,4 @@
   - `tools/check.py`: new stale-text guards (old profile names, old models, old login).
 - Repo reorganised: `CLAUDE.md` renamed to `AGENTS.md`; `images/` grouped by notebook topic (`images/<topic>/`, automated shots stay in `images/shots/`); unreferenced legacy images, `archive/` and `snippets/` removed.
 - Platform delivery switched (2026-12-01): the hub no longer clones the manual at every server start — it mounts a dedicated bucket read-only as `__MANUAL`, refreshed daily by the `manual-sync` CronJob from this repo (default branch until the first release tag); README/RELEASING updated.
+- Read-only `__MANUAL` wording synced into all 22 notebook headers, `docs/storage-and-quotas.md`, `docs/troubleshooting.md` and the generated `00_START_HERE.ipynb`; AGENTS.md delivery/Help sections brought up to date. First tagged release; the platform pins it via `MANUAL_REF`.

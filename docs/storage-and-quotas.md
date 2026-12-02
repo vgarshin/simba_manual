@@ -3,7 +3,7 @@
 ## Folders in your home
 | Folder | What | Notes / Важно |
 |:---|:---|:---|
-| `__MANUAL` | This manual and demo notebooks | Re-downloaded at every server start: **changes are lost**. Copy a notebook to your home folder before editing. Изменения не сохраняются. |
+| `__MANUAL` | This manual and demo notebooks | Read-only, refreshed from the repository once a day. Copy a notebook to your home folder before editing. Папка только для чтения, обновляется раз в день. |
 | `__SHARED` | Open exchange between all hub users | Everyone can read, write and delete. Treat as public, never put private data there. Доступно всем на запись и удаление. |
 | `__DATA` | Course materials | Read-only for students. Только чтение. |
 | `__<PROJECT>` (e.g. `__ANIMALS`) | Project folder of your team | Appears only if you are a member of the project; read/write for members. Появляется только у участников проекта. |

@@ -9,7 +9,7 @@
 | `Budget has been exceeded` in the AI agent | Weekly AI budget is spent | Check the exact renewal time with `python3 ~/.config/opencode/budget`; the free GLM-5.3-Flash Free model keeps working; see [ai-agent.md](ai-agent.md) |
 | AI agent does not answer at all | Possible temporary gateway outage | Run the budget command above: if it fails too, wait and retry later, or use the free GLM model; if it lasts, write to support |
 | Notebook prints `CHECK FAILED` | Notebook needs another profile | Stop the server (`File -> Hub Control Panel`) and start the profile named in the message |
-| My changes in `__MANUAL` disappeared | The folder is overwritten at every start | Work in a copy in your home folder |
+| Cannot save into `__MANUAL` | The folder is a read-only mount | Work in a copy in your home folder |
 | `pip install` is gone after restart | Only your home folder persists | Install with `pip install --user <pkg>` or re-run the install cell; for permanent needs ask support to add a package to the image |
 | Cannot connect to PostgreSQL | Wrong profile or host | Use **Databases environment #1**, host `miba-postgres-demo`, credentials from env variables `POSTGRESQL_USER`, `POSTGRESQL_PASSWORD` |
 | Login fails | Account problem | Use "Sign in with Keycloak SPBU" with your `@gsom.spbu.ru` account; if the password is rejected, contact GSOM IT |
