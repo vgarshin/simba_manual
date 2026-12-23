@@ -4,7 +4,7 @@ Usage in the first cell of a notebook:
     import sys; sys.path.insert(0, '/home/jovyan/__MANUAL/manutils')
     from envcheck import check; check('db1')
 
-Keys: any, ds, spark, db1, db2, airflow, hadoop, r, cpp, ai; add '+proxy' for notebooks
+Keys: any, ds, spark, db1, db2, airflow, hadoop, r, cpp, ai, dsh; add '+proxy' for notebooks
 that open web apps through jupyter-server-proxy, e.g. 'ds+proxy'.
 Never raises: prints a verdict only.
 """
@@ -23,6 +23,7 @@ PROFILES = {
     'r': 'R environment',
     'cpp': 'C++ environment',
     'ai': 'Data Science environment with AI agent',
+    'dsh': 'Data Science environment with DeepSeek Harness',
 }
 
 
@@ -48,6 +49,7 @@ PROBES = {
     'r': lambda: bool(shutil.which('R')),
     'cpp': lambda: bool(shutil.which('xcpp')),
     'ai': lambda: bool(shutil.which('opencode')) and bool(os.environ.get('LITELLM_API_KEY')),
+    'dsh': lambda: bool(shutil.which('dsh')) and bool(os.environ.get('LITELLM_API_KEY')),
 }
 
 

@@ -13,6 +13,7 @@
 | `Hadoop (with YARN) and Spark environment` | HDFS, Map-Reduce, Hive, HBase, Spark on YARN |
 | `R environment` | R language projects |
 | `C++ environment` | C++ kernel (xeus-cling) |
+| `Data Science environment with DeepSeek Harness` | The DS+AI toolkit plus the DeepSeek agent harness (Web UI and AI chat persona); extra CPU/RAM; open to everyone |
 
-Some accounts show additional profiles (advanced CPU/RAM, GPU, experimental AI agents): they are enabled per user by administrators. Write to support@gsom.spbu.ru if your course needs one.
-Некоторым пользователям видны дополнительные профили (больше CPU/RAM, GPU, экспериментальные ИИ-агенты) — их включает администратор; напишите на support@gsom.spbu.ru, если они нужны для курса.
+Some accounts show additional profiles (advanced CPU/RAM, GPU, the Hermes Agent): they are enabled per user by administrators. The DeepSeek Harness profile is open to everyone since 2026-12-23. Write to support@gsom.spbu.ru if your course needs one of the restricted profiles.
+Некоторым пользователям видны дополнительные профили (больше CPU/RAM, GPU, агент Hermes) — их включает администратор; профиль DeepSeek Harness открыт всем с 2026-12-23. Напишите на support@gsom.spbu.ru, если для курса нужен один из ограниченных профилей.

@@ -23,7 +23,7 @@ See [docs/profiles.md](docs/profiles.md). Not sure? Keep the default **Data Scie
 | `notebooks/20-big-data` | Spark, Dask, Hadoop (Map-Reduce, Hive, HBase) |
 | `notebooks/30-databases` | PostgreSQL, IPython SQL, MongoDB, ClickHouse |
 | `notebooks/40-orchestration` | Airflow |
-| `notebooks/50-ai` | AI agent (OpenCode) quickstart |
+| `notebooks/50-ai` | AI agent (OpenCode) quickstart; DeepSeek Harness agent |
 | `notebooks/60-languages` | R, C++ |
 | `notebooks/90-remote` | Work from VS Code |
 | `docs/` | Login, profiles, storage and quotas, AI agent, troubleshooting |

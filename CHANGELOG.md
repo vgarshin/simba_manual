@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased (2026-12-23): DeepSeek Harness opened to everyone
+- New notebook `notebooks/50-ai/02_deepseek_harness.ipynb`: the **Data Science environment with DeepSeek Harness** profile (DS+AI toolkit + the DeepSeek agent harness; Web UI in the launcher and the `@DeepSeek Harness` persona in the Jupyter AI chat; no OpenCode in this profile). Includes a launcher screenshot (`images/50-ai/dsh_launcher.png`).
+- The profile is open to all users since 2026-12-23 (was a pilot group); resources 3/4 CPU, 9G/12G RAM (guarantee/limit) — a step above the usual AI-agent environment.
+- `profiles.yaml`: new `dsh` entry (order matches the spawn page); `manutils/envcheck.py`: new `dsh` check key (`dsh` CLI + LiteLLM key).
+- `docs/profiles.md` note regenerated: only advanced CPU/RAM, GPU and the Hermes Agent remain group-restricted.
+
 ## v2026.1 (2026-12-02): restart of the manual for the T1 platform
 - Moved to `simba_manual`; platform URL is now https://simba-gsom.pu.ru.
 - Notebooks regrouped by topic into `notebooks/NN-topic/`, ASCII file names, standard header with profile and an environment check (`manutils/envcheck.py`).
