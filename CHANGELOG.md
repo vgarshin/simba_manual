@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased (2026-12-24): free GLM model removed from the docs
+- The free **GLM-5.3-Flash Free** model was a limited-time OpenCode Zen promotion and has been rotated out of the free catalog (upstream now lists other free models); the platform does not promise any free model.
+- Removed the free-model claims from `docs/ai-agent.md`, `docs/troubleshooting.md`, `notebooks/50-ai/01_opencode_quickstart.ipynb` and `notebooks/50-ai/02_deepseek_harness.ipynb`; `tools/check.py` now guards `Flash Free` / `flash-free` as stale text (notebooks, README and docs).
+
 ## Unreleased (2026-12-23): DeepSeek Harness opened to everyone
 - New notebook `notebooks/50-ai/02_deepseek_harness.ipynb`: the **Data Science environment with DeepSeek Harness** profile (DS+AI toolkit + the DeepSeek agent harness; Web UI in the launcher and the `@DeepSeek Harness` persona in the Jupyter AI chat; no OpenCode in this profile). Includes a launcher screenshot (`images/50-ai/dsh_launcher.png`).
 - The profile is open to all users since 2026-12-23 (was a pilot group); resources 3/4 CPU, 9G/12G RAM (guarantee/limit) — a step above the usual AI-agent environment.

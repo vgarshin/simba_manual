@@ -42,7 +42,7 @@ for path in sorted(glob.glob('notebooks/*/*.ipynb')):
         for bad in ('jhas01', '10.129.', 'PostgreSQL environment', 'MongoDB environment', 'ClickHouse environment',
                     '**Data Science environment**', '**Spark environment**', 'DeepSeek V4 Pro', 'Kimi K2.6',
                     'GigaChat', 'GPT-OSS', 'Monday 00:00 UTC', 'Sign in with GSOM account', 'access_bucket',
-                    'yandexcloud'):
+                    'yandexcloud', 'GLM-5.3-Flash Free', 'flash-free'):
             if bad in s:
                 errors.append(f'{path} cell {i}: stale text "{bad}"')
 
@@ -53,7 +53,7 @@ for path in glob.glob('README.md') + glob.glob('docs/*.md'):
         if not os.path.exists(target):
             errors.append(f'{path}: broken link {ref}')
     if 'jhas01' in s or '12 GB' in s or '12 ГБ' in s or 'DeepSeek V4 Pro' in s or 'Monday 00:00 UTC' in s \
-            or 'Sign in with GSOM account' in s or 'yandexcloud' in s:
+            or 'Sign in with GSOM account' in s or 'yandexcloud' in s or 'Flash Free' in s or 'flash-free' in s:
         errors.append(f'{path}: stale text')
 
 print('\n'.join(errors) if errors else 'all checks passed')

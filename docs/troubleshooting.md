@@ -6,7 +6,7 @@
 | `Spawn failed: Server at ... didn't respond in 60 seconds` | The server booted too slowly on a busy node | Start the server again from `Home`. |
 | Server will not start, hub says disk limit reached | Home folder is at or above the quota (20/40 GB) | See [storage-and-quotas.md](storage-and-quotas.md), free space, start again. The usage figure on the Home page is sampled every 30 minutes and can lag. |
 | Server stops or the kernel dies while working | Out of memory (profile limit) | Process data in chunks, close other notebooks; users with heavy tasks can ask support for an advanced profile |
-| `Budget has been exceeded` in the AI agent | Weekly AI budget is spent | Check the exact renewal time with `python3 ~/.config/opencode/budget`; the free GLM-5.3-Flash Free model keeps working; see [ai-agent.md](ai-agent.md) |
+| `Budget has been exceeded` in the AI agent | Weekly AI budget is spent | Check the exact renewal time with `python3 ~/.config/opencode/budget`; see [ai-agent.md](ai-agent.md) |
 | AI agent does not answer at all | Possible temporary gateway outage | Run the budget command above: if it fails too, wait and retry later, or use the free GLM model; if it lasts, write to support |
 | Notebook prints `CHECK FAILED` | Notebook needs another profile | Stop the server (`File -> Hub Control Panel`) and start the profile named in the message |
 | Cannot save into `__MANUAL` | The folder is a read-only mount | Work in a copy in your home folder |
