@@ -10,14 +10,14 @@
 | everything else in home | Your own files | Stored persistently; counts towards your quota. |
 
 ## Disk quota
-- Standard users: **20 GB**; users with extended resources: **40 GB**.
-- The quota is checked at server start: if you are at or above the limit, the server **will not start** until you free space. The hub home page shows your current usage; it is sampled every 30 minutes, so it can lag behind what you just deleted or wrote.
+- Capacity depends on the instance and your home volume. Open **Hub → Home** to see its size and sampled usage in GiB. In a running server, use `df -h /home/jovyan` to see current free space. Shared and project folders have separate storage. A full home volume can prevent your server from starting.
+- Объём зависит от инстанса и вашего домашнего диска. В разделе **Hub → Home** показаны объём диска и последнее измерение в ГиБ. На запущенном сервере проверьте свободное место командой `df -h /home/jovyan`. Общие папки и папки проектов хранятся отдельно. Переполненный домашний диск может помешать запуску сервера.
 - Typical space eaters: datasets, model caches (`~/.cache/huggingface`, `~/.cache/torch`), `~/.local`, checkpoints, `mlflow` runs, unneeded virtual environments.
 
 Find large things / найти, что занимает место (in a terminal):
 ```bash
-du -h --max-depth=1 ~ | sort -h | tail -15
-du -h --max-depth=1 ~/.cache | sort -h | tail
+du -xh --max-depth=1 "$HOME" | sort -h | tail -15
+du -xh --max-depth=1 "$HOME/.cache" | sort -h | tail
 ```
 Delete with `rm -r <folder>` after checking what it is. Deleted files cannot be restored.
 

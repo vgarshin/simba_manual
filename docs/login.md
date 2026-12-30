@@ -21,8 +21,6 @@ Choose a profile and press `Start`. See [profiles.md](profiles.md); if unsure, k
 
 :boom: Если сервер не запустился с первого раза (например, `timed out after 600 seconds`), перейдите на `Home` и нажмите `Start My Server` ещё раз — повторный запуск обычно занимает от нескольких секунд до пары минут. If the start fails (e.g. `timed out after 600 seconds`), go to `Home` and press `Start My Server` again — a retry usually takes seconds to ~2 minutes.
 
-![Home](../images/shots/hub_home.png)
-
 **Шаг 4 / Step 4.** Откроется стартовая страница JupyterLab. Начните с `__MANUAL/notebooks/00_START_HERE.ipynb`.
 The JupyterLab start page opens. Begin with `__MANUAL/notebooks/00_START_HERE.ipynb`.
 
